@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Festival DevOps</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>🎵 Festival DevOps</h1>
+
+        <p>Frontend funcionando correctamente</p>
+
+        <button onclick="consultarAPI()">
+            Consultar Backend
+        </button>
+
+        <div id="respuesta"></div>
+
+    </div>
+
+<script>
+
+async function consultarAPI() {
+
+    const response = await fetch("http://localhost:5000/api");
+
+    const data = await response.json();
+
+    document.getElementById("respuesta").innerHTML =
+        "<h2>" + data.mensaje + "</h2>";
+}
+
+</script>
+
+</body>
+</html>

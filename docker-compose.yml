@@ -1,0 +1,13 @@
+services:
+
+  frontend:
+    build: ./frontend
+    container_name: frontend_festival
+    ports:
+      - "8080:80"
+
+  backend:
+    build: ./backend
+    container_name: backend_festival
+    ports:
+      - "5000:5000" 
